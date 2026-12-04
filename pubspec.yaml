@@ -5,8 +5,8 @@ homepage: https://docs.swmansion.com/detour/docs/sdk/flutter/sdk-installation
 repository: https://github.com/software-mansion-labs/detour-flutter-plugin
 
 environment:
-  sdk: ^3.11.1
-  flutter: '>=3.3.0'
+  sdk: ^3.10.0
+  flutter: '>=3.38.1'
 
 dependencies:
   flutter:
