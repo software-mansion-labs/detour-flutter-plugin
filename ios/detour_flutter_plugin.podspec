@@ -13,8 +13,9 @@ Flutter bridge plugin for Detour deferred deep links and analytics.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Software Mansion' => 'contact@godetour.com' }
   s.source           = { :path => '.' }
-  s.source_files     = 'Classes/**/*.swift'
+  s.source_files     = 'detour_flutter_plugin/Sources/detour_flutter_plugin/**/*.swift'
   s.dependency 'Flutter'
+  # CocoaPods trunk is read-only and ends at Detour 1.2.x; newer SDK versions ship only through Swift Package Manager.
   s.dependency 'Detour', '~> 1.2.0'
   s.platform = :ios, '15.0'
 
@@ -22,9 +23,5 @@ Flutter bridge plugin for Detour deferred deep links and analytics.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
   s.swift_version = '5.5'
 
-  # If your plugin requires a privacy manifest, for example if it uses any
-  # required reason APIs, update the PrivacyInfo.xcprivacy file to describe your
-  # plugin's privacy impact, and then uncomment this line. For more information,
-  # see https://developer.apple.com/documentation/bundleresources/privacy_manifest_files
-  # s.resource_bundles = {'detour_flutter_plugin_privacy' => ['Resources/PrivacyInfo.xcprivacy']}
+  s.resource_bundles = {'detour_flutter_plugin_privacy' => ['detour_flutter_plugin/Sources/detour_flutter_plugin/PrivacyInfo.xcprivacy']}
 end

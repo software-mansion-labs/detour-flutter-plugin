@@ -2,7 +2,10 @@
 
 - **Breaking:** minimum iOS version raised from 13.0 to 15.0, following the native iOS SDK. Set `platform :ios, '15.0'` (or higher) in your app's `Podfile`.
 - **Behavior change:** `route` and `pathname` stay percent-encoded on both platforms (`/hello%20world`, not `/hello world`). If you compare them with plain strings, decode them first with `Uri.decodeComponent`.
+- **Breaking:** requires Flutter 3.41 or newer (Dart 3.11), needed for Swift Package Manager support.
 - Update native SDK requirements to Android `1.2.0` and iOS `1.2.0`.
+- iOS: add Swift Package Manager support, the default since Flutter 3.44. It uses `Detour` iOS SDK `1.3.0` or newer.
+- iOS: with CocoaPods the plugin uses `Detour` `~> 1.2.0`. The CocoaPods trunk is read-only, so newer SDK versions are available only through Swift Package Manager.
 - Link parsing now works the same on Android and iOS. Params ignore the URL fragment (`?id=5#section` → `id: "5"`), and a stray `%` (`?a=50%off`) no longer breaks parsing.
 - iOS: the native SDK now ships its own privacy manifest. Deferred-link clipboard matching sends only the copied URL, not the text around it.
 
