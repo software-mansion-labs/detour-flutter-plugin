@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "ios-detour",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/software-mansion-labs/ios-detour",
+      "state" : {
+        "revision" : "3971a2041ada7a0780c065146be51057ad0cd1d0",
+        "version" : "1.3.0"
+      }
+    }
+  ],
+  "version" : 2
+}
