@@ -15,7 +15,7 @@ Flutter bridge plugin for Detour deferred deep links and analytics.
   s.source           = { :path => '.' }
   s.source_files     = 'Classes/**/*.swift'
   s.dependency 'Flutter'
-  s.dependency 'Detour', '~> 1.1.2'
+  s.dependency 'Detour', '~> 1.2.0'
   s.platform = :ios, '15.0'
 
   # Flutter.framework does not contain a i386 slice.

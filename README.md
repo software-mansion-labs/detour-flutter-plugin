@@ -35,8 +35,8 @@ Then run `flutter pub get`.
 
 This plugin uses native Detour SDK implementations:
 
-- Android: `com.swmansion.detour:detour-sdk:1.1.1`
-- iOS: `Detour` CocoaPod `~> 1.1.2` (pulled automatically via the plugin podspec)
+- Android: `com.swmansion.detour:detour-sdk:1.2.0`
+- iOS: `Detour` CocoaPod `~> 1.2.0` (pulled automatically via the plugin podspec)
 
 #### Android
 
