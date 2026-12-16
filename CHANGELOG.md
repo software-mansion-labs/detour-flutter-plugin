@@ -6,6 +6,7 @@
 - Update native SDK requirements to Android `1.2.0` and iOS `1.2.0`.
 - iOS: add Swift Package Manager support, the default since Flutter 3.44. It uses `Detour` iOS SDK `1.3.0` or newer.
 - iOS: with CocoaPods the plugin uses `Detour` `~> 1.2.0`. The CocoaPods trunk is read-only, so newer SDK versions are available only through Swift Package Manager.
+- iOS: in apps that use UIScene, the link that launches the app is now returned by `resolveInitialLink()` (`DetourIntentSource.initial`), like on Android. Before, it came through the runtime link stream. If you use the low-level API, call `resolveInitialLink()` at startup to get it.
 - Link parsing now works the same on Android and iOS. Params ignore the URL fragment (`?id=5#section` → `id: "5"`), and a stray `%` (`?a=50%off`) no longer breaks parsing.
 - iOS: the native SDK now ships its own privacy manifest. Deferred-link clipboard matching sends only the copied URL, not the text around it.
 

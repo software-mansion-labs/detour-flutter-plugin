@@ -14,7 +14,7 @@ You need a Detour account with an app configured for both Android and iOS. Sign 
 
 Building for iOS with Xcode 27 needs Flutter 3.44.8 or newer. Older Flutter versions fail in `debug_unpack_ios` with `does not contain architectures "arm64 x86_64"` because of a `lipo` change in Xcode 27 ([flutter/flutter#188346](https://github.com/flutter/flutter/issues/188346)).
 
-The example uses Swift Package Manager, which needs Flutter 3.50 or newer here. Older Flutter versions fail to resolve packages with `unable to override package 'detour_flutter_plugin'` when the repository folder is not named `detour_flutter_plugin`, which is the case for a default `git clone` ([flutter/flutter#186881](https://github.com/flutter/flutter/issues/186881)). Apps that use the plugin are not affected.
+The example uses Swift Package Manager, which needs Flutter 3.50 or newer here. Older Flutter versions fail to resolve packages with `unable to override package 'detour_flutter_plugin'` when the repository folder is not named `detour_flutter_plugin`, which is the case for a default `git clone` ([flutter/flutter#186881](https://github.com/flutter/flutter/issues/186881)). Apps that use the plugin are not affected. The example does not build with Swift Package Manager turned off; to check the CocoaPods path, use a separate app.
 
 ## Setup
 

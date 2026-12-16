@@ -5,6 +5,8 @@ import Detour
 public class DetourFlutterPlugin: NSObject, FlutterPlugin, FlutterApplicationLifeCycleDelegate, FlutterSceneLifeCycleDelegate {
     private var config: DetourConfig?
     private var launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+    private var sceneConnectionOptions: UIScene.ConnectionOptions?
+    private var initialLinkRequested = false
     private var eventSink: FlutterEventSink?
     private var pendingRuntimeURLs: [URL] = []
 
@@ -74,6 +76,19 @@ public class DetourFlutterPlugin: NSObject, FlutterPlugin, FlutterApplicationLif
     ) -> Bool {
         guard let connectionOptions else { return false }
 
+        // With UIScene the launch link is only in connectionOptions, and launchOptions stay empty.
+        // Keep it for resolveInitialLink so it is reported as the initial link, like on Android.
+        // A scene that connects later (e.g. a second iPad window) carries a runtime link.
+        if !initialLinkRequested {
+            sceneConnectionOptions = connectionOptions
+            return connectionOptions.urlContexts.contains {
+                shouldHandleWebRuntimeLink($0.url) || shouldHandleSchemeRuntimeLink($0.url)
+            } || connectionOptions.userActivities.contains {
+                $0.activityType == NSUserActivityTypeBrowsingWeb
+                    && $0.webpageURL.map(shouldHandleWebRuntimeLink) == true
+            }
+        }
+
         var handled = false
 
         for urlContext in connectionOptions.urlContexts {
@@ -137,13 +152,7 @@ public class DetourFlutterPlugin: NSObject, FlutterPlugin, FlutterApplicationLif
                 result(FlutterError(code: "NOT_CONFIGURED", message: "Call configure() first", details: nil))
                 return
             }
-            let launchOpts = self.launchOptions
-            Task { @MainActor [weak self] in
-                guard let self = self else { return }
-                Detour.shared.resolveInitialLink(config: config, launchOptions: launchOpts) { r in
-                    result(self.detourResultToMap(r))
-                }
-            }
+            resolveInitialLink(config: config, result: result)
 
         case "processLink":
             guard let config = self.config else {
@@ -194,6 +203,24 @@ public class DetourFlutterPlugin: NSObject, FlutterPlugin, FlutterApplicationLif
     }
 
     // MARK: - Helpers
+
+    private func resolveInitialLink(config: DetourConfig, result: @escaping FlutterResult) {
+        initialLinkRequested = true
+        let launchOpts = self.launchOptions
+        let sceneOpts = self.sceneConnectionOptions
+        sceneConnectionOptions = nil
+        Task { @MainActor [weak self] in
+            guard let self = self else { return }
+            let completion: @Sendable (DetourResult) -> Void = { r in
+                result(self.detourResultToMap(r))
+            }
+            if let sceneOpts {
+                Detour.shared.resolveInitialLink(config: config, connectionOptions: sceneOpts, completion: completion)
+            } else {
+                Detour.shared.resolveInitialLink(config: config, launchOptions: launchOpts, completion: completion)
+            }
+        }
+    }
 
     private func detourResultToMap(_ r: DetourResult) -> [String: Any?] {
         var map: [String: Any?] = ["processed": r.processed]
