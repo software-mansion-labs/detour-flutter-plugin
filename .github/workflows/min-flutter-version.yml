@@ -1,0 +1,50 @@
+name: Minimum Flutter Version
+
+on:
+  pull_request:
+    paths:
+      - "pubspec.yaml"
+      - "analysis_options.yaml"
+      - "lib/**"
+      - "test/**"
+      - "example/pubspec.yaml"
+      - "example/lib/**"
+      - ".github/workflows/min-flutter-version.yml"
+  push:
+    paths:
+      - "pubspec.yaml"
+      - "analysis_options.yaml"
+      - "lib/**"
+      - "test/**"
+      - "example/pubspec.yaml"
+      - "example/lib/**"
+      - ".github/workflows/min-flutter-version.yml"
+  workflow_dispatch:
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Keep in sync with `environment.flutter` in pubspec.yaml.
+      - name: Set up Flutter 3.38.1
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.38.1
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      # example/pubspec.yaml lists .env as an asset, but the file is not committed.
+      - name: Create empty example .env
+        run: touch example/.env
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test

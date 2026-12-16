@@ -52,8 +52,8 @@ cd ios && pod install && cd ..
 
 ### Requirements
 
-- Dart: `^3.11.1`
-- Flutter: `>=3.3.0`
+- Dart: `^3.10.0`
+- Flutter: `>=3.38.1`
 - Android: min SDK 24
 - iOS: 13.0+
 
