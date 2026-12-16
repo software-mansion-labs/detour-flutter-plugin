@@ -26,7 +26,7 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  detour_flutter_plugin: ^1.2.1
+  detour_flutter_plugin: ^1.3.0
 ```
 
 Then run `flutter pub get`.
@@ -35,8 +35,8 @@ Then run `flutter pub get`.
 
 This plugin uses native Detour SDK implementations:
 
-- Android: `com.swmansion.detour:detour-sdk:1.1.0`
-- iOS: `Detour` CocoaPod `~> 1.1.0` (pulled automatically via the plugin podspec)
+- Android: `com.swmansion.detour:detour-sdk:1.2.0`
+- iOS: `Detour` CocoaPod `~> 1.2.0` (pulled automatically via the plugin podspec)
 
 #### Android
 
@@ -55,7 +55,7 @@ cd ios && pod install && cd ..
 - Dart: `^3.10.0`
 - Flutter: `>=3.38.1`
 - Android: min SDK 24
-- iOS: 13.0+
+- iOS: 15.0+
 
 ## Usage
 
