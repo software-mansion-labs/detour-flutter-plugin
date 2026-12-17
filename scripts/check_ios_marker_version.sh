@@ -4,7 +4,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 pubspec_path="$repo_root/pubspec.yaml"
-marker_path="$repo_root/ios/Classes/DetourFlutterMarker.swift"
+marker_path="$repo_root/ios/detour_flutter_plugin/Sources/detour_flutter_plugin/DetourFlutterMarker.swift"
 
 pubspec_version="$(sed -n 's/^version: //p' "$pubspec_path" | head -n 1)"
 marker_version="$(sed -n 's/.*sdkHeaderValue = "\(flutter\/[^"]*\)".*/\1/p' "$marker_path" | head -n 1)"

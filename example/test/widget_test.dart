@@ -1,9 +1,12 @@
 import 'package:detour_flutter_plugin_example/main.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  // MyApp reads dotenv.env, which throws until something is loaded; main() is not run in tests.
+  dotenv.loadFromString(isOptional: true);
 
   const methodChannel = MethodChannel('detour_flutter_plugin');
   const eventsChannel = MethodChannel('detour_flutter_plugin/links');

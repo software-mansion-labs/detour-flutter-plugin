@@ -36,7 +36,7 @@ Then run `flutter pub get`.
 This plugin uses native Detour SDK implementations:
 
 - Android: `com.swmansion.detour:detour-sdk:1.2.0`
-- iOS: `Detour` CocoaPod `~> 1.2.0` (pulled automatically via the plugin podspec)
+- iOS: `Detour`, pulled automatically by the plugin (see below)
 
 #### Android
 
@@ -44,18 +44,19 @@ Make sure your Android repositories can resolve `com.swmansion.detour:detour-sdk
 
 #### iOS
 
-The native iOS SDK is resolved automatically as a CocoaPods dependency. Just run:
+The plugin supports both Swift Package Manager and CocoaPods. Flutter picks one for you:
 
-```sh
-cd ios && pod install && cd ..
-```
+- **Swift Package Manager** (default since Flutter 3.44): gets the latest `Detour` SDK (`1.3.0` or newer). Nothing to install by hand.
+- **CocoaPods**: gets `Detour` `~> 1.2.0`. The CocoaPods trunk became read-only in December 2026, so newer SDK versions are not published there. Run `cd ios && pod install && cd ..` as usual.
+
+To switch between them, run `flutter config --enable-swift-package-manager` or `flutter config --no-enable-swift-package-manager`.
 
 ### Requirements
 
-- Dart: `^3.10.0`
-- Flutter: `>=3.38.1`
+- Dart: `^3.11.0`
+- Flutter: `>=3.41.0`. Building with Xcode 27 needs Flutter 3.44.8 or newer ([flutter/flutter#188346](https://github.com/flutter/flutter/issues/188346)).
 - Android: min SDK 24
-- iOS: 15.0+
+- iOS: 15.0+. With CocoaPods, set `platform :ios, '15.0'` (or higher) in your app's `Podfile`.
 
 ## Usage
 
