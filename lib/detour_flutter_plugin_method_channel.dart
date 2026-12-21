@@ -91,7 +91,7 @@ class MethodChannelDetourFlutterPlugin extends DetourFlutterPluginPlatform {
     }
   }
 
-  // Data that can't be encoded fails when it is sent, and that logs the error.
+  // Data that can't be encoded makes invokeMethod throw below, so skip the warning.
   int? _jsonLength(Map<String, dynamic> data) {
     try {
       return jsonEncode(data).length;
