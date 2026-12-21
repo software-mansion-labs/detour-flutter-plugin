@@ -213,7 +213,7 @@ await detour.logRetention('week_1');
 - Keep names static. Put changing values such as IDs in `data`: `logCustomEvent('level_complete', data: {'level': 3})`, not `logCustomEvent('level_${id}_complete')`, which registers a new name for every level and soon reaches the limit.
 - `data` can be up to 2,048 bytes as JSON.
 
-`logCustomEvent` drops a name that breaks these rules and logs an error. When the server refuses an event, for example over the 500-name limit, the native SDK logs the server's reason.
+`logCustomEvent` drops a name that breaks these rules and logs an error. When the server refuses an event, for example over the 500-name limit, the native SDK logs the server's reason. On iOS with CocoaPods (`Detour` `1.2.x`) it logs only the HTTP status code.
 
 See the [analytics docs](https://detour.swmansion.com/docs/) for the full event list and retention tracking setup.
 
